@@ -8,3 +8,10 @@ dist/
 build/
 *.egg-info/
 lsnprog/data/
+
+# سجلات الدراسة الشخصية (ليست جزءاً من نتائج اللغة)
+logs/
+
+# مُخلَّفات محاكاة العتاد (مُولَّدة)
+*.vcd
+lsnprog/hardware/lsn_core_sim
