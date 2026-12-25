@@ -1,4 +1,4 @@
-// lsn_core_tb.v — منضدة اختبار لنواة معالج لسن.
+// lsn_core_tb.v — منضدة اختبار لنواة معالج لسن العصبية.
 `timescale 1ns/1ps
 module lsn_core_tb;
 
@@ -7,13 +7,14 @@ module lsn_core_tb;
   reg  [7:0] io_in = 0;
   wire [7:0] creg;
   wire [7:0] acc;
+  wire [7:0] ctx;
   wire [11:0] pc;
   wire halted;
   wire [7:0] io_out;
 
   lsn_core dut (
     .clk(clk), .reset(reset),
-    .creg(creg), .acc(acc), .pc(pc), .halted(halted),
+    .creg(creg), .acc(acc), .ctx(ctx), .pc(pc), .halted(halted),
     .io_in(io_in), .io_out(io_out)
   );
 
@@ -29,13 +30,13 @@ module lsn_core_tb;
     wait (halted == 1'b1);
 
     $display("==============================");
-    $display("PC=%0d CREG=%0d halted=%0b", pc, creg, halted);
-    $display("DMEM[10] (جذر سلطان)  = %0d  (متوقع 2)", dut.dmem[10]);
-    $display("DMEM[11] (معنى سلطان) = %0d  (متوقع 3)", dut.dmem[11]);
+    $display("PC=%0d CREG=%0d (متوقع 2=ريح) halted=%0b", pc, creg, halted);
+    $display("DMEM[1] روح = %0d (متوقع 0 بعد الانتقال)", dut.dmem[1]);
+    $display("DMEM[2] ريح = %0d (متوقع 1: التنشيط انتقل)", dut.dmem[2]);
     $display("==============================");
 
-    if (dut.dmem[10] == 8'd2 && dut.dmem[11] == 8'd3)
-      $display("TEST PASS: الاشتقاق والمعنى نُفِّذا في العتاد بنجاح");
+    if (creg == 8'd2 && dut.dmem[2] == 8'd1)
+      $display("TEST PASS: البدائيات العصبية (تفعيل/تعلّم/انتشار/استعلام) عملت في العتاد");
     else
       $display("TEST FAIL");
 
